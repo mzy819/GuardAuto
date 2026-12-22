@@ -22,6 +22,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        try {
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(28, 28, 28, 28)
@@ -68,7 +69,29 @@ class MainActivity : Activity() {
         })
         layout.addView(scroll)
         setContentView(layout)
-    }
+    } catch (e: Exception) {
+        android.util.Log.e("GuardAutoCrash", "MainActivity启动异常", e)
+
+        val detail = android.widget.TextView(this).apply {
+            text = android.util.Log.getStackTraceString(e)
+            textSize = 14f
+            setPadding(24, 24, 24, 24)
+        }
+
+        val scroll = ScrollView(this).apply {
+            addView(detail)
+        }
+
+        android.app.AlertDialog.Builder(this)
+            .setTitle("启动异常诊断")
+            .setMessage(
+                e.javaClass.name + "\n" +
+                (e.message ?: "没有异常描述")
+            )
+            .setView(scroll)
+            .setPositiveButton("关闭", null)
+            .show()
+        }
 
     private fun btn(label: String, action: () -> Unit) = Button(this).apply {
         text = label

@@ -26,7 +26,7 @@ jobs:
 
       - name: Build APK
         run: |
-          unzip GuardAuto-source-prototype-0.1.zip -d source
+          unzip GuardAuto-source-prototype-0.2.zip -d source
           cd source
           gradle assembleDebug
 
